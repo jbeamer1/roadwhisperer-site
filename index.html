@@ -5,34 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road Whisperer</title>
 <meta name="description" content="Road Whisperer makes small, quiet apps.">
-<link rel="stylesheet" href="/style.css">
+<style>
+:root{color-scheme:light;--paper:#fbf6ee;--ink:#231a16;--soft:#66574c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+h1,h2,.brand{font-family:ui-serif,"New York",Georgia,serif;line-height:1.08;margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffb648;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{position:relative;text-align:center;color:#fff8ee;background:linear-gradient(180deg,#1b1740 0%,#4b2a63 38%,#b4456a 68%,#f08a4b 88%,#ffc46b 100%);padding-bottom:170px;overflow:hidden}
+.brand{display:block;font-size:20px;font-weight:700;padding:22px 0 0;letter-spacing:.02em}
+.hero h1{font-size:clamp(46px,9vw,92px);font-weight:800;margin:64px auto 16px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{font-size:clamp(18px,2.4vw,22px);margin:0 auto 34px;max-width:34ch;opacity:.92}
+.icons{display:flex;justify-content:center;gap:clamp(16px,4vw,34px)}
+.icons img{width:clamp(76px,13vw,112px);height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 16px 34px rgba(20,8,30,.45);transition:transform .25s}
+.icons a:hover img,.icons a:focus-visible img{transform:translateY(-8px)}
+.road{position:absolute;left:0;bottom:-1px;width:100%;height:150px}
+.app{padding:76px 0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.title{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.title img{width:88px;height:88px;border-radius:23%;box-shadow:0 10px 24px rgba(0,0,0,.25);flex:none}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h2 a{text-decoration:none}
+.app p{font-size:19px;margin:0 0 24px;max-width:42ch}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:8px 18px 8px 14px;text-decoration:none;min-height:54px}
+.badge svg{width:27px;height:27px}
+.badge span{display:flex;flex-direction:column;line-height:1.1}
+.badge small{font-size:12px}.badge strong{font-size:21px;font-weight:600}
+.price{font-weight:700;font-size:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px}
+.art{display:flex;justify-content:center;align-items:center}
+.solar{background:radial-gradient(circle at 80% 15%,#2b2350 0,#0b0a14 60%);color:#f4efe6}
+.solar .title img{border:1px solid #3a3658}
+.solar .art{gap:18px}
+.solar .art img{width:min(46%,190px);height:auto;border-radius:44px;border:8px solid #2a2833;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 60px rgba(255,200,80,.18)}
+.solar .art img+img{margin-top:70px}
+.back{background:linear-gradient(135deg,#ffe4a3,#f7a866);color:#2b1a14}
+.back .art img{width:min(46%,230px);height:auto;filter:drop-shadow(0 22px 28px rgba(90,40,10,.35))}
+.back .art img:first-child{transform:rotate(-6deg)}
+.back .art img+img{margin-left:-24px;transform:rotate(6deg) translateY(28px)}
+.places{background:linear-gradient(160deg,#e8f0f8,#c4d7ea);color:#132238}
+.places .art img{width:min(100%,380px);height:auto;aspect-ratio:1;border-radius:28px;border:8px solid #fff;transform:rotate(3deg);box-shadow:0 24px 46px rgba(20,50,90,.28)}
+.pill{display:inline-block;background:#e8590c;color:#fff;border-radius:999px;padding:9px 22px;font-weight:700}
+footer{background:#1b1740;color:#d9d2ea;padding:34px 0;font-size:15px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.app{padding:54px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.icons img{transition:none}}
+</style>
 </head>
 <body>
+<header class="hero">
+  <div class="wrap">
+    <span class="brand">Road Whisperer</span>
+    <h1>Small, quiet apps.</h1>
+    <p>Made for the sun, your photos and the roads you have travelled.</p>
+    <nav class="icons" aria-label="Apps">
+      <a href="#solartime"><img src="/img/solartime.png" alt="Solar Time" width="320" height="320"></a>
+      <a href="#ontheback"><img src="/img/ontheback.png" alt="On the Back" width="320" height="320"></a>
+      <a href="#placeskept"><img src="/img/placeskept.png" alt="Places Kept" width="320" height="320"></a>
+    </nav>
+  </div>
+  <svg class="road" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80C200 30 380 40 600 80s420 40 600-10V150H0Z" fill="#2a1d3f"/>
+    <path d="M0 118C220 80 420 90 640 112s390 20 560-12V150H0Z" fill="#0b0a14"/>
+    <path d="M0 136C220 100 420 110 640 130s390 16 560-10" fill="none" stroke="#ffc46b" stroke-width="3" stroke-dasharray="16 14"/>
+  </svg>
+</header>
 <main>
-<header><a href="/">Road Whisperer</a></header>
-<h1>Small, quiet apps.</h1>
-
-<section class="app">
-<h2><a href="/solartime/">Solar Time: Live by the Sun</a></h2>
-<p>Leave the minutes behind. Your day on Apple Watch as the sun sees it: morning light, high noon, golden hour, a starry night.</p>
-<p><a href="https://apps.apple.com/app/id6848689916">Download on the App Store</a> · Free</p>
-<p><a href="/solartime/">About and help</a> · <a href="/solartime/privacy/">Privacy policy</a></p>
+<section class="app solar" id="solartime">
+  <div class="wrap row">
+    <div>
+      <div class="title"><img src="/img/solartime.png" alt="" width="88" height="88"><h2><a href="/solartime/">Solar Time: Live by the Sun</a></h2></div>
+      <p>Leave the minutes behind. Your day on Apple Watch as the sun sees it: morning light, high noon, golden hour, a starry night.</p>
+      <div class="buy"><a class="badge" href="https://apps.apple.com/app/id6848689916" aria-label="Download Solar Time on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><span class="price">Free</span></div>
+      <div class="links"><a href="/solartime/">About and help</a><a href="/solartime/privacy/">Privacy policy</a></div>
+    </div>
+    <div class="art"><img src="/solartime/morning.jpg" width="180" height="214" alt="Solar Time in the morning"><img src="/solartime/sunset.jpg" width="180" height="214" alt="Solar Time at sunset"></div>
+  </div>
 </section>
-
-<section class="app">
-<h2><a href="/ontheback/">On the Back</a></h2>
-<p>Add captions to your photos. Quick captions for Apple Photos on iPhone and iPad, so Photos, Spotlight and Siri can find them later. Mac coming soon.</p>
-<p><a href="https://apps.apple.com/app/id6850258230">Download on the App Store</a> · $2.99</p>
-<p><a href="/ontheback/">About and help</a> · <a href="/ontheback/privacy/">Privacy policy</a></p>
+<section class="app back" id="ontheback">
+  <div class="wrap row">
+    <div>
+      <div class="title"><img src="/img/ontheback.png" alt="" width="88" height="88"><h2><a href="/ontheback/">On the Back</a></h2></div>
+      <p>Add captions to your photos. Quick captions for Apple Photos on iPhone and iPad, so Photos, Spotlight and Siri can find them later. Mac coming soon.</p>
+      <div class="buy"><a class="badge" href="https://apps.apple.com/app/id6850258230" aria-label="Download On the Back on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><span class="price">$2.99</span></div>
+      <div class="links"><a href="/ontheback/">About and help</a><a href="/ontheback/privacy/">Privacy policy</a></div>
+    </div>
+    <div class="art"><img src="/ontheback/framed/iphone-2-save-next.webp" width="580" height="1238" alt="Writing a caption in On the Back"><img src="/ontheback/framed/iphone-4-search.webp" width="580" height="1238" alt="Searching captions in On the Back"></div>
+  </div>
 </section>
-
-<section class="app">
-<h2>Places Kept</h2>
-<p>Import your GPX tracks and see which US counties and states you have visited, on iPhone and iPad.</p>
-<p>Coming soon</p>
+<section class="app places" id="placeskept">
+  <div class="wrap row">
+    <div>
+      <div class="title"><img src="/img/placeskept.png" alt="" width="88" height="88"><h2>Places Kept</h2></div>
+      <p>Import your GPX tracks and see which US counties and states you have visited, on iPhone and iPad.</p>
+      <span class="pill">Coming soon</span>
+    </div>
+    <div class="art"><img src="/img/placeskept.png" width="320" height="320" alt="A route across a county map, with the counties it crosses shaded"></div>
+  </div>
 </section>
-
-<footer>© 2026 John Beamer · <a href="mailto:support@roadwhisperer.app">support@roadwhisperer.app</a></footer>
 </main>
+<footer><div class="wrap">© 2026 John Beamer · <a href="mailto:support@roadwhisperer.app">support@roadwhisperer.app</a></div></footer>
 </body>
 </html>
